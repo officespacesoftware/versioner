@@ -738,7 +738,9 @@ Takes one of two shapes, decided by whether the version has a predecessor:
 
 - REVERT — the branch's VERSION goes back one step (RC.2 → RC.1, or a final back
   to the RC it was promoted from). The branch survives. A revert commit is used,
-  never a reset, because protected branches commonly forbid force-push.
+  never a reset, because protected branches commonly forbid force-push. The commit
+  reverted is the last one to change VERSION, so commits added after the bump (a
+  fix merged into the branch) stay, and the plan warns about them.
 - ABANDON — when the version is the branch's FIRST (an RC.0 cut straight off
   develop) there is no earlier version to return to, so the branch itself is
   deleted along with its tag, and its pull request is closed with a comment saying
@@ -746,8 +748,8 @@ Takes one of two shapes, decided by whether the version has a predecessor:
   since deleting it would destroy work.
 
 Refuses outright when: the version is already merged into the production branch
-(it shipped, so it can only be superseded); the branch head is not the version
-bump commit; or the branch has no readable VERSION.
+(it shipped, so it can only be superseded); the last commit to change VERSION is
+not the "To version <v>" bump; or the branch has no readable VERSION.
 
 Called WITHOUT 'confirm', this changes nothing except refreshing the
 remote-tracking refs (it fetches origin first, so the plan reflects origin): it

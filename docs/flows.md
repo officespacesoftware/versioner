@@ -166,10 +166,11 @@ flowchart TD
   CUR --> HEAD
   HEAD{"head commit"}
   HEAD -->|"no readable VERSION"| P9["P9 refusal"]
-  HEAD -->|"subject is not To version v"| P10["P10 refusal"]
-  HEAD -->|"already in origin/main"| P11["P11 refusal"]
-  HEAD -->|ok| PARENT{"parent's VERSION is another version of the same release?"}
-  PARENT -->|yes| REVERT["revert shape<br/>git revert, delete tag, delete release if final,<br/>push, update PR, pipeline trigger"]
+  HEAD -->|ok| BUMP{"last first-parent commit to change VERSION"}
+  BUMP -->|"subject is not To version v"| P10["P10 refusal"]
+  BUMP -->|"already in origin/main"| P11["P11 refusal"]
+  BUMP -->|ok| PARENT{"bump's parent's VERSION is another version of the same release?"}
+  PARENT -->|yes| REVERT["revert shape, W17 if commits follow the bump<br/>git revert the bump, delete tag, delete release if final,<br/>push, update PR, pipeline trigger"]
   PARENT -->|no| UNIQUE{"other commits not in the base?"}
   UNIQUE -->|yes| P12["P12 refusal"]
   UNIQUE -->|no| ABANDON["abandon shape, W13<br/>delete tag, delete release if final,<br/>close PR with comment, delete branch"]

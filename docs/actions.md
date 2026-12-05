@@ -183,7 +183,7 @@ A plan (`ChangePlan` in `js/packages/release-management-core/src/change-plan.ts`
 | `targetBranch`, `targetBranchHead` | The branch the plan is anchored to and its head commit: the branch modified, the base a new branch is cut from, or the downmerge target |
 | `currentVersion` → `resultingVersion` | The version transition. Absent for downmerges; `resultingVersion` is absent for an abandon |
 | `mutations` | Ordered. Each has a kind (`branch`, `commit`, `tag`, `push`, `pull-request`, `github-release`), an operation, a one-line summary, optional detail lines, and an optional `ref` naming the object (see below) |
-| `warnings` | Conditions to weigh before approving (W1–W13). A confirmed plan with warnings is applied |
+| `warnings` | Conditions to weigh before approving (W1–W17). A confirmed plan with warnings is applied |
 | `notices` | Facts that shape the plan without risk (N1–N4), rendered as "Notes:" |
 | `checkOutput` | The tail of each failing pre-version check's output |
 | `pipelineTrigger` | T1, when the apply is expected to start the pipeline |
@@ -967,7 +967,8 @@ To undo the promotion instead, use [`revert_version`](#revert_version).
 ## `revert_version`
 
 **Purpose.** Undo the most recent version bump on a release or hotfix branch and remove the
-tag it created. The only action that deletes things.
+tag it created. The only action that deletes things. Commits added to the branch after the
+bump, such as a fix merged straight into it, stay (W17).
 
 **Inputs.**
 
@@ -983,9 +984,15 @@ tag it created. The only action that deletes things.
 hotfix branch (S10) with a readable `VERSION` (S11). There is no fallback to the newest
 branch: this action deletes tags and can delete a branch. Final versions are accepted.
 
-**Guards, in order** (all refusals): no readable `VERSION` at the head (P9); the head's
-subject is not `To version <current version>` (P10); the head is already in `origin/main`
-(P11); for the abandon shape, the branch holds other commits not in `origin/<base>` (P12).
+**The bump.** The newest commit on the head's first-parent line that changed `VERSION`
+(`git log -1 --first-parent <head> -- VERSION`). Usually the head itself; a pull request
+merged into the branch afterwards, or any other commit that leaves `VERSION` alone, does
+not move it.
+
+**Guards, in order** (all refusals): no readable `VERSION` at the head (P9); the bump's
+subject is not `To version <current version>` (P10); the bump is already in `origin/main`
+(P11); for the abandon shape, the branch holds other commits not in `origin/<base>` (P12),
+including any made after the bump.
 
 **Shape.** Decided by the `VERSION` in the bump commit's parent:
 
@@ -1005,7 +1012,8 @@ candidate's pull request into `develop` is merged. The diagram is in
 **Plan.** Anchored on the branch head. The base is `develop` for a release branch and
 `main` for a hotfix branch.
 
-- Revert shape: commit `revert of <sha11> "To version <v>" on <branch>`; tag deletions
+- Revert shape: commit `revert of <bump sha11> "To version <v>" on <branch>`; when commits
+  follow the bump, warning W17 listing them; tag deletions
   (`<v> locally`, `<v> on origin`) for whichever exist; for a final with a GitHub release,
   its deletion (details: its URL, `the Latest marker moves to the previous release`,
   `release notes are destroyed, including any hand edits`); push `<branch> to origin`;
@@ -1022,8 +1030,9 @@ candidate's pull request into `develop` is merged. The diagram is in
 
 1. Check out the branch and reset it to `origin/<branch>`, as `increment_release_candidate`
    steps 2 and 3. Nothing is pulled.
-2. `git revert --no-edit <head>`, giving the commit `Revert "To version <v>"`. A conflict is
-   aborted (A24); nothing is changed.
+2. `git revert --no-edit <bump>`, giving the commit `Revert "To version <v>"` on top of any
+   commits that followed the bump, which stay. A conflict is aborted (A24); nothing is
+   changed.
 3. Delete the tag on origin (`git push origin :refs/tags/<v>`), then locally (`git tag -d`),
    each only if it exists. Origin is then asked (`git ls-remote origin refs/tags/<v>`)
    whether the tag is gone; if origin still has it, the apply fails (A37) before pushing.
@@ -1064,7 +1073,7 @@ hotfix's `develop` draft is left as it was: its title and body name only the bas
 (GitHub closes it, without a comment, when an abandon deletes the branch).
 
 **Messages.** Refusals G1, G2, G4 (CLI), G6, G7–G9, G11, S8–S11, P9–P12, D1. Warnings W11
-(revert shape), W12, W13, W14. Notes N3, N4. Pipeline T1–T10 (revert shape). Apply failures
+(revert shape), W12, W13, W14, W17 (revert shape). Notes N3, N4. Pipeline T1–T10 (revert shape). Apply failures
 A24–A27, A37–A39. Reports R8, R10.
 
 **CLI `$GITHUB_OUTPUT`.** `branch`, `shape` (`revert` or `abandon`), `reverted_version`,
@@ -1077,8 +1086,9 @@ A24–A27, A37–A39. Reports R8, R10.
 | Condition | Outcome |
 | --- | --- |
 | No `version`, not on a release or hotfix branch | S10 refusal |
-| Head is not `To version <v>` | P10 refusal |
-| Head is in `origin/main` | P11 refusal |
+| The last commit to change `VERSION` is not `To version <v>` | P10 refusal |
+| The bump is in `origin/main` | P11 refusal |
+| Revert shape, commits after the bump | W17; the revert undoes only the bump and they stay |
 | Parent holds another version of the same release | revert shape |
 | Otherwise | abandon shape, W13 |
 | Abandon, and the branch holds other commits not in its base | P12 refusal |

@@ -102,7 +102,7 @@ const PATTERNS: readonly Pattern[] = [
   ["P7", /^origin\/main has \d+ commit\(s\) whose content is not in origin\/develop/],
   ["P8", /is already merged into \S+, so there is nothing to downmerge\.$/],
   ["P9", /has no readable VERSION file at \S+, so there is nothing to revert\.$/],
-  ["P10", /^The head of \S+ is ".*", not "To version /],
+  ["P10", /^The last commit to change VERSION on \S+ is .*, not "To version /],
   ["P11", /is already in main, so it has shipped and cannot be reverted/],
   ["P12", /holds \d+ commit\(s\) that are not in \S+, so abandoning it would destroy work/],
   ["P13", /^Could not compare '[^']+' with '[^']+': git merge-tree exited /],
@@ -125,6 +125,7 @@ const PATTERNS: readonly Pattern[] = [
   ["W11", /is not valid \(.*\), so the pipeline trigger cannot run\./],
   ["W12", /^\S+ is a FINAL version, not a release candidate\.$/],
   ["W13", /is the first version on \S+, so there is no earlier version to return to\./],
+  ["W17", /^\d+ commit\(s\) on \S+ came after "To version [^"]+" and stay: /],
   ["W14", /^Local \S+ (has|exists but origin has no \S+, and it has) \d+ commit\(s\) that origin\/\S+ does not: /],
 
   ["N1", /^PR #\d+ is already open for \S+ → \S+; it will be updated, not created\.$/],
