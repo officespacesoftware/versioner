@@ -46,7 +46,10 @@ function makeAgent(branch, versions, overrides = {}) {
     readBranchVersion: async (ref) =>
       ref === branch ? versions[HEAD] ?? null : versions[ref] ?? null,
     getBranchHead: async () => HEAD,
-    commitSubject: async () => `To version ${versions[HEAD]}`,
+    lastVersionChange: async () => ({
+      sha: HEAD,
+      subject: `To version ${versions[HEAD]}`,
+    }),
     checkIsAncestor: async () => false,
     tagExistsLocally: async () => true,
     tagExistsRemotely: async () => true,
@@ -236,11 +239,16 @@ test("a version already in production is refused outright", async () => {
   );
 });
 
-test("a head that is not the version bump is refused rather than guessed at", async () => {
+test("a version not set by a bump commit is refused rather than guessed at", async () => {
   const agent = makeAgent(
     "release/1.4.0",
     { [HEAD]: "1.4.0-RC.3", [`${HEAD}^`]: "1.4.0-RC.2" },
-    { commitSubject: async () => "Fix a typo in the changelog" }
+    {
+      lastVersionChange: async () => ({
+        sha: HEAD,
+        subject: "Fix a typo in the changelog",
+      }),
+    }
   );
 
   await assert.rejects(
@@ -338,4 +346,89 @@ test("a full branch name as the version selects the branch to revert", async () 
 
   assert.equal(plan.targetBranch, "release/1.4.0");
   assert.equal(plan.resultingVersion, "1.4.0-RC.1");
+});
+
+const BUMP = "b0b0b0b0b0b0000000000000000000000000000b";
+
+test("commits after the bump stay, and the plan reverts the bump and names them", async () => {
+  const agent = makeAgent(
+    "release/1.4.0",
+    { [HEAD]: "1.4.0", [BUMP]: "1.4.0", [`${BUMP}^`]: "1.4.0-RC.7" },
+    {
+      lastVersionChange: async () => ({
+        sha: BUMP,
+        subject: "To version 1.4.0",
+      }),
+      commitsNotIn: async (branch, base) =>
+        branch === HEAD && base === BUMP ? ["abc1234 Fix the thing"] : [],
+    }
+  );
+
+  const plan = await agent.planRevertVersion();
+
+  assert.equal(plan.targetBranchHead, HEAD);
+  assert.equal(plan.resultingVersion, "1.4.0-RC.7");
+  const commit = plan.mutations.find((m) => m.kind === "commit");
+  assert.match(commit.summary, /^revert of b0b0b0b0b0b "To version 1\.4\.0"/);
+  assert.equal(plan.review.reverts.sha, BUMP);
+  const later = plan.warnings.find((w) => /came after/.test(w));
+  assert.match(later, /^1 commit\(s\) on release\/1\.4\.0 came after/);
+  assert.match(later, /abc1234 Fix the thing/);
+});
+
+test("a bump already in production is refused even with commits after it", async () => {
+  const agent = makeAgent(
+    "release/1.4.0",
+    { [HEAD]: "1.4.0", [BUMP]: "1.4.0", [`${BUMP}^`]: "1.4.0-RC.7" },
+    {
+      lastVersionChange: async () => ({
+        sha: BUMP,
+        subject: "To version 1.4.0",
+      }),
+      checkIsAncestor: async (ref) => ref === BUMP,
+    }
+  );
+
+  await assert.rejects(() => agent.planRevertVersion(), /already in main/);
+});
+
+test("an RC.0 with commits after it is refused rather than abandoned", async () => {
+  const agent = makeAgent(
+    "release/1.5.0",
+    { [HEAD]: "1.5.0-RC.0", [BUMP]: "1.5.0-RC.0", [`${BUMP}^`]: "1.4.0" },
+    {
+      lastVersionChange: async () => ({
+        sha: BUMP,
+        subject: "To version 1.5.0-RC.0",
+      }),
+      commitsNotIn: async () => [
+        "abc1234 Fix the thing",
+        "b0b0b0b To version 1.5.0-RC.0",
+      ],
+    }
+  );
+
+  await assert.rejects(() => agent.planRevertVersion(), /would destroy work/);
+});
+
+test("a long run of commits after the bump is listed up to ten", async () => {
+  const later = Array.from({ length: 12 }, (_, i) => `c${i} Commit ${i}`);
+  const agent = makeAgent(
+    "release/1.4.0",
+    { [HEAD]: "1.4.0", [BUMP]: "1.4.0", [`${BUMP}^`]: "1.4.0-RC.7" },
+    {
+      lastVersionChange: async () => ({
+        sha: BUMP,
+        subject: "To version 1.4.0",
+      }),
+      commitsNotIn: async (branch) => (branch === HEAD ? later : []),
+    }
+  );
+
+  const plan = await agent.planRevertVersion();
+
+  const warning = plan.warnings.find((w) => /came after/.test(w));
+  assert.match(warning, /^12 commit\(s\)/);
+  assert.match(warning, /c9 Commit 9; and 2 more\./);
+  assert.doesNotMatch(warning, /c10 Commit 10/);
 });

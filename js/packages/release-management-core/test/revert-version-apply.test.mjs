@@ -168,7 +168,6 @@ test("reverting a final version deletes its GitHub release", async () => {
   assert.equal(result.resultingVersion, "1.4.0-RC.2");
   assert.deepEqual(calls.deletedReleases, [4242]);
   assert.equal(result.releaseDeletedUrl, "https://example.invalid/releases/1.4.0");
-  assert.ok(!remoteTags().includes("refs/tags/1.4.0\n"));
 });
 
 test("a final whose RC was merged into develop rewinds to that RC", async () => {
@@ -189,6 +188,33 @@ test("a final whose RC was merged into develop rewinds to that RC", async () => 
   assert.ok(remoteHeads().includes("refs/heads/release/1.5.0"));
   assert.ok(remoteTags().includes("refs/tags/1.5.0-RC.0"));
   assert.equal(git("show", "HEAD:VERSION").split("\n")[0], "1.5.0-RC.0");
+});
+
+test("a final with a fix merged after it rewinds and keeps the fix", async () => {
+  releaseBranchAtRC2();
+  commit("VERSION", version("1.4.0"), "To version 1.4.0");
+  tagVersion("1.4.0");
+  const bump = git("rev-parse", "HEAD");
+  git("checkout", "-q", "-b", "fix-the-thing");
+  commit("fix.txt", "fixed\n", "Fix the thing");
+  git("checkout", "-q", "release/1.4.0");
+  git("merge", "-q", "--no-ff", "-m", "Merge pull request #9", "fix-the-thing");
+  git("push", "-q", "origin", "release/1.4.0", "1.4.0");
+  const { agent } = makeAgent();
+
+  const plan = await agent.planRevertVersion();
+  assert.ok(plan.mutations.some((m) => m.summary.startsWith(`revert of ${bump.slice(0, 11)}`)));
+  assert.ok(plan.warnings.some((w) => /came after "To version 1\.4\.0".*Fix the thing/.test(w)));
+
+  const result = await agent.executeRevertVersionWorkflow(repo, undefined, false);
+
+  assert.equal(result.shape, "revert");
+  assert.equal(result.resultingVersion, "1.4.0-RC.2");
+  assert.equal(git("show", "origin/release/1.4.0:VERSION").split("\n")[0], "1.4.0-RC.2");
+  assert.equal(git("show", "origin/release/1.4.0:fix.txt"), "fixed");
+  assert.equal(git("log", "-1", "--format=%s", "origin/release/1.4.0"), 'Revert "To version 1.4.0"');
+  assert.ok(!/refs\/tags\/1\.4\.0$/m.test(remoteTags()));
+  assert.ok(remoteTags().includes("refs/tags/1.4.0-RC.2"));
 });
 
 test("abandoning an RC.0 deletes the branch on origin and locally", async () => {
