@@ -27,8 +27,10 @@ there rather than from the text when you can; see
   through a pull request from a branch you create.
 - Never force-push.
 - When the tools authenticate as a GitHub App, run `git` and `gh` through
-  `release-management with-github-auth -- <command>`, so the merge commit, the push and the
-  pull request are the app's, as a clean downmerge's are. See
+  `release-management with-github-auth -- <command>`, so the merge commit and the pull
+  request are the app's, as a clean downmerge's are, and push with
+  `release-management push <resolution-branch>`, so GitHub signs the merge commit as the
+  app's. See
   [Running your own git and gh as the app](configuration.md#running-your-own-git-and-gh-as-the-app).
 - Start from the remote state: `git fetch origin` first, and cut branches from
   `origin/<branch>`, not from a local branch that may be stale.
@@ -65,7 +67,7 @@ git merge --no-ff origin/<source-branch>
 # resolve the listed files
 git add <files>
 git commit --no-edit --cleanup=strip
-git push -u origin <resolution-branch>
+release-management push <resolution-branch>
 ```
 
 Then open a pull request from `<resolution-branch>` into `develop` with the handoff's

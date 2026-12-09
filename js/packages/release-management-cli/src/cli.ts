@@ -8,6 +8,7 @@ import { registerDownmerge } from "./commands/downmerge.js";
 import { registerListVersions } from "./commands/list-versions.js";
 import { registerRevertVersion } from "./commands/revert-version.js";
 import { registerWithGitHubAuth } from "./commands/with-github-auth.js";
+import { registerPush } from "./commands/push.js";
 
 const program = new Command();
 
@@ -29,6 +30,7 @@ registerRevertVersion(program);
 registerInitializeVersioner(program);
 registerDownmerge(program);
 registerWithGitHubAuth(program);
+registerPush(program);
 
 program.parseAsync(process.argv).catch((error) => {
   process.stderr.write(`Fatal: ${error instanceof Error ? error.message : String(error)}\n`);

@@ -26,9 +26,11 @@
      with-github-auth -- git fetch origin
      with-github-auth -- git merge --no-ff origin/<source-branch>
      with-github-auth -- git commit --no-edit --cleanup=strip
-     with-github-auth -- git push -u origin <resolution-branch>
      with-github-auth -- gh pr create --base develop --title "<title>" --body-file /tmp/pr-body.md
      with-github-auth -- gh pr close <number> --comment "Superseded by #<new number>"
+   Push with the push command, never git push, so GitHub signs the commits
+   as the app's:
+     node /home/ubuntu/versioner-test/js/packages/release-management-cli/bin/release-management push <resolution-branch>
 4. Never run a command whose output could contain a token: no plain
    `git remote -v`, `git remote get-url`, `git config --list`, `env` or
    `printenv`. Local clones are disposable: delete or reset stale local refs

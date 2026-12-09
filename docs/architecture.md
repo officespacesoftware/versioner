@@ -89,6 +89,9 @@ nowhere else.
 
 - `src/git-flow.ts` — `GitFlowManager`: branch discovery, checkout/fetch/pull/push, merge
   branches, conflict probes, pull requests, GitHub releases, read-only listings.
+- `src/signed-push.ts` — publishes a branch's new commits through the GitHub Git Data API,
+  so commits made with a GitHub App are signed; `GitFlowManager.publishBranch` uses it for
+  every branch push when an app is configured.
 - `src/release-agent.ts` — `ReleaseAgent`: the multi-step workflows, target-branch
   selection, and plan construction.
 - `src/change-plan.ts` — change plans, their digests and review data.
@@ -114,7 +117,8 @@ inputs, call core methods, and format results.
 
 - `js/packages/release-management-cli/src/cli.ts` registers subcommands with `commander`;
   `src/commands/*.ts` each wire one workflow, except `with-github-auth.ts`, which runs a
-  command of the caller's with the environment from `GitFlowManager.githubCommandEnv`; `src/output.ts` emits text or JSON and
+  command of the caller's with the environment from `GitFlowManager.githubCommandEnv`,
+  and `push.ts`, which calls `GitFlowManager.publishBranch`; `src/output.ts` emits text or JSON and
   appends `key=value` pairs to `$GITHUB_OUTPUT`; `src/exit-codes.ts` defines exit codes
   `0` success, `1` user error and `2` environment error, plus `3`, reserved for partial
   success and not currently returned by any path.

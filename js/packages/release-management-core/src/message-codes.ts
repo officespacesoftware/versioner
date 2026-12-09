@@ -74,6 +74,9 @@ const PATTERNS: readonly Pattern[] = [
   ["G23", /^GitHub refused .* for GitHub App \S+ \(403\)\./],
   ["G24", /^GitHub answered \d+ while .* for GitHub App /],
   ["G25", /^Could not reach GitHub while .* for GitHub App /],
+  ["G27", /^Commit \S+ has no parent, so it cannot be published through the GitHub API\./],
+  ["G28", /^GitHub stored blob \S+ as \S+; nothing was moved on origin\./],
+  ["G29", /^GitHub built tree \S+ for commit \S+, expected \S+; nothing was moved on origin\./],
 
   ["U5", /^releaseType must be one of: major, minor, patch/],
   ["U6", /^There is no downmerge from '/],

@@ -644,8 +644,10 @@ the test repository. Its four steps:
    from `origin/develop` and pass it to every tool as `workingDirectory`.
 3. **Run the agent's own `git` and `gh` through `with-github-auth`**
    ([configuration.md](../../../docs/configuration.md#running-your-own-git-and-gh-as-the-app)),
-   one command per call, so the merge, the push and the pull request of a manual
-   downmerge are the GitHub App's.
+   one command per call, and push with `release-management push <branch>`
+   ([Signed commits](../../../docs/configuration.md#signed-commits)), so the merge, the
+   push and the pull request of a manual downmerge are the GitHub App's and the merge
+   commit is signed.
 4. **Never run a command whose output could contain a token** (`git remote -v`,
    `git remote get-url`, `git config --list`, `env`, `printenv`), and change nothing on
    origin except through the tools, as an approved plan describes, plus the pull request

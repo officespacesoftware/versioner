@@ -65,6 +65,7 @@ release-management downmerge release-to-main     [--version <version>]
 release-management downmerge hotfix-to-develop   [--version <version>]
 release-management downmerge hotfix-to-main      [--version <version>]
 release-management with-github-auth [--repo <owner/name>] -- <command> [args...]
+release-management push <branch>
 ```
 
 | Command | What it does |
@@ -78,6 +79,7 @@ release-management with-github-auth [--repo <owner/name>] -- <command> [args...]
 | `initialize-versioner` | Creates the `VERSION` file and its initial tag. Defaults to `0.1.0-RC.0`. |
 | `downmerge …` | Opens the pull request that carries one branch's changes into another. Applies immediately; the pull request is the review. |
 | `with-github-auth` | Runs one command, such as `git` or `gh`, with the GitHub credential the other commands use and, with a GitHub App, the app's bot as commit author. Exits with the command's exit code. See below. |
+| `push` | Pushes a branch's new commits, never forced. With a GitHub App, it creates them again through the GitHub API so GitHub signs them as the app's bot ([Signed commits](../../../docs/configuration.md#signed-commits)); without one, it runs `git push -u origin <branch>`. |
 
 `--version` takes `1.2.0` or the full branch name, `release/1.2.0` or `hotfix/1.2.0`, which
 picks one when both exist. Where it is omitted, the newest matching branch on the upstream
@@ -93,7 +95,7 @@ and pull requests would show you instead of the app's bot:
 
 ```sh
 release-management with-github-auth -- git merge --no-ff origin/release/1.4.0
-release-management with-github-auth -- git push -u origin <resolution-branch>
+release-management push <resolution-branch>
 release-management with-github-auth -- gh pr create --base develop --title "<title>" --body-file body.md
 ```
 

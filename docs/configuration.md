@@ -316,8 +316,35 @@ with `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMIT
 for those git processes only. `initialize_versioner` runs locally without GitHub and keeps
 the repository's configured `user.name` and `user.email`.
 
-The commits are not signed. A branch rule that requires signed commits rejects them, as it
-would the same commits made with a personal token.
+### Signed commits
+
+With an app, the tools do not `git push` a branch's new commits. They create each commit
+again through GitHub's Git Data API, which signs a commit an app creates without a custom
+author, committer or signature, so GitHub shows it as **Verified** by `<slug>[bot]`:
+
+1. Every blob the new commits add that origin lacks (as of the last fetch) is uploaded with
+   `POST /git/blobs`.
+2. For each new commit, oldest first: a tree is built with `POST /git/trees` from its first
+   parent's tree plus the files that differ from that parent, and must come back with the
+   same tree ID as the local commit (G28, G29). Then `POST /git/commits` creates the commit
+   with the same message and parents, a parent made earlier in the same push replaced by
+   its new ID.
+3. The branch is created with `POST /git/refs`, or moved with `PATCH /git/refs`, never
+   forced: a branch that moved on origin is refused there and nothing changes.
+4. The local branch and `origin/<branch>` are moved to the new commits, and any local tag
+   on a replaced commit is moved to its replacement, keeping its message, before the tag
+   is pushed.
+
+The contents are unchanged, but the commit IDs are not: they are GitHub's, with GitHub's
+date and the bot as author and committer. Merge commits keep both parents. A commit
+without a parent cannot be published this way (G27); the tools never make one. The tags
+the tools push are not signed.
+
+Without an app the tools push with git, and commits are signed only if git is configured
+to sign them. A branch rule that requires signed commits accepts the app's commits.
+
+The app needs Contents read and write for this, as for a push. A ruleset bypass covers
+these API calls as it covers a push.
 
 ### Running your own git and gh as the app
 
@@ -334,7 +361,7 @@ release-management with-github-auth [--repo <owner/name>] -- <command> [args...]
 
 ```sh
 release-management with-github-auth -- git merge --no-ff origin/release/1.4.0
-release-management with-github-auth -- git push -u origin <resolution-branch>
+release-management push <resolution-branch>
 release-management with-github-auth -- gh pr create --base develop --title "<title>" --body-file body.md
 release-management with-github-auth --repo octo-org/octo-repo -- gh pr close 42 --comment "Superseded"
 ```
@@ -363,6 +390,14 @@ is passed through; a command killed by a signal exits `128` plus the signal's nu
 
 Each call mints its own token, valid for an hour from then; a command still running after
 that loses access part-way. Run one command per call rather than a long script.
+
+To push commits you made yourself so that they are signed as the app's, use
+`release-management push <branch>` rather than `git push`: it publishes them as described
+in [Signed commits](#signed-commits), and without an app it runs `git push -u origin
+<branch>`. It prints the branch's new head and, per commit, the local and published IDs
+and whether GitHub verified it; with `--json`, `{ head, commits: [{ local, published,
+verified, reason? }] }`. Any commit on the branch that origin lacks is published as the
+bot's, so push only branches whose new commits are the bot's to make.
 
 ### The pipeline trigger and installing the packages
 

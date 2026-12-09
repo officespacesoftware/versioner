@@ -81,9 +81,10 @@ downmerge into develop, or in an increment's result
 (structuredContent.result.manualDownmerge). Carry it out as docs/manual-downmerge.md in
 the versioner repository says, using the handoff's structured fields
 (resolutionBranch with <unix-timestamp> replaced by \`date +%s\`, title,
-conflictedFiles). Run every git and gh command that fetches, commits, pushes
-or touches a pull request through the with-github-auth command from the
-setup, one command per call, so the work is the GitHub App's. Never push to
+conflictedFiles). Run every git and gh command that fetches, commits or
+touches a pull request through the with-github-auth command from the setup,
+one command per call, and push with the push command from the setup, so the
+work is the GitHub App's and GitHub signs its commits. Never push to
 main, develop, release/* or hotfix/*, and never force-push. Keep develop's
 VERSION. If a hunk needs a product decision, resolve nothing in it: open the
 pull request as a draft and list the file under unresolvedFiles. No approval
