@@ -81,6 +81,14 @@ plan was approved, the rebuilt plan differs and the apply refuses with D1 and th
   commits an earlier run made but never pushed are dropped from it rather than built on.
   The plan names them first (W14), with a command to keep them.
 
+- **With a GitHub App, branch pushes go through the GitHub API.** Wherever a step below
+  says `git push` for a branch, the tools with an app instead create the new commits again
+  through the Git Data API and move the branch there, so GitHub signs them as the app's
+  bot; the local branch and its tags then follow the new commit IDs before the tag push.
+  See [Signed commits](configuration.md#signed-commits). A failure here reports as the
+  push it replaces (A7, A18, A26, or the downmerge's failure); one before the branch moves
+  leaves the branch on origin where it was.
+
 ### Version commits and tags
 
 Every version change goes through `@officespacesoftware/versioner`, which runs exactly:
