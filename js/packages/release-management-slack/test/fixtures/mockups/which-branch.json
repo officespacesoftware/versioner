@@ -4,7 +4,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "❓ *Which branch should I promote?*"
+        "text": "*Which branch should I promote?*"
       }
     },
     {

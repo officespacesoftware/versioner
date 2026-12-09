@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "✅ Incremented 1.4.0-RC.1 → 1.4.0-RC.2",
+        "text": "Incremented 1.4.0-RC.1 → 1.4.0-RC.2",
         "emoji": true
       }
     },
@@ -33,7 +33,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "🔀 *release/1.4.0 conflicted with develop*, so the agent resolved it in a pull request."
+        "text": "*release/1.4.0 conflicted with develop*, so the agent resolved it in a pull request."
       }
     },
     {
@@ -89,7 +89,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "🔧 Pipeline: Started the pipeline for release/1.4.0: it has no open pull request."
+          "text": "Pipeline: Started the pipeline for release/1.4.0: it has no open pull request."
         }
       ]
     },
@@ -113,7 +113,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "➡️ *Next:* test 1.4.0-RC.2. When it passes, `@release-manager promote release/1.4.0`."
+        "text": "*Next:* test 1.4.0-RC.2. When it passes, `@release-manager promote release/1.4.0`."
       },
       "accessory": {
         "type": "button",

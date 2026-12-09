@@ -149,10 +149,10 @@ function planFields(plan: Plan, repo: Repo): string[] {
         out.push(
           `*Since ${escapeMrkdwn(sinceVersion.base)}*\n` +
             (sinceVersion.count === 0
-              ? "✅ Only `VERSION` changes. The tested build is the one " +
+              ? "Only `VERSION` changes. The tested build is the one " +
                 "that ships."
               : sinceVersion.filesChanged === 0
-                ? `✅ ${rangeText(sinceVersion, repo)}: no file differs, ` +
+                ? `${rangeText(sinceVersion, repo)}: no file differs, ` +
                   "so the tested build is the one that ships."
                 : `⚠️ ${rangeText(sinceVersion, repo)}, in no release ` +
                   "candidate")
@@ -214,27 +214,11 @@ export const LABELS: Record<Mutation["kind"], string> = {
 const intoMain = (m: Mutation): boolean =>
   m.kind === "pull-request" && m.ref.base === "main" && m.operation !== "close";
 
-function icon(m: Mutation): string {
-  if (m.operation === "delete") {
-    return m.kind === "github-release" ? "octagonal_sign" : "wastebasket";
+function icon(m: Mutation): string | undefined {
+  if (m.operation !== "delete") {
+    return undefined;
   }
-  if (m.operation === "close") {
-    return "heavy_multiplication_x";
-  }
-  switch (m.kind) {
-    case "branch":
-      return "herb";
-    case "commit":
-      return "memo";
-    case "tag":
-      return "label";
-    case "push":
-      return "arrow_up";
-    case "github-release":
-      return "package";
-    case "pull-request":
-      return intoMain(m) ? "red_circle" : "twisted_rightwards_arrows";
-  }
+  return m.kind === "github-release" ? "octagonal_sign" : "wastebasket";
 }
 
 /** The summary, with its "PR #n" turned into a link built from the number. */
@@ -275,9 +259,10 @@ function mutationLine(m: Mutation, repo: Repo): Element[] {
     m.operation === "delete" &&
     (m.kind === "github-release" || m.kind === "branch");
   const style = destructive ? { bold: true } : undefined;
+  const mark = icon(m);
   const out: Element[] = [
-    emoji(icon(m)),
-    txt(` ${LABELS[m.kind]}: `, style),
+    ...(mark ? [emoji(mark), txt(" ")] : []),
+    txt(`${LABELS[m.kind]}: `, style),
     ...summaryElements(m, repo, style),
   ];
   const { detail } = m;
@@ -381,66 +366,8 @@ function changesBlock(plan: Plan, repo: Repo, modal: boolean): Block[] {
   return elements.length > 0 ? [rich(elements, "changes")] : [];
 }
 
-function commitHeading(plan: Plan, range: CommitRange): string {
-  switch (plan.action) {
-    case "release_version":
-      return `What reaches main when the pull request into main merges (${range.count})`;
-    case "create_release_candidate":
-      return `Newest of the ${range.count} commits in this release`;
-    case "increment_release_candidate":
-      return `New in this release candidate (${range.count})`;
-    case "revert_version":
-      return `Commits on ${range.head} not in ${range.base} (${range.count})`;
-    default:
-      return `Commits (${range.count})`;
-  }
-}
 
-function commitBlocks(
-  plan: Plan,
-  repo: Repo,
-  limit: number,
-  perBlock: number
-): Block[] {
-  const range = plan.review.ships;
-  if (!range || range.commits.length === 0) {
-    return [];
-  }
-  const shown = range.commits.slice(0, limit);
-  const items = shown.map((c): Element[] => {
-    const url = commitUrl(repo, c.sha);
-    const sha = c.sha.slice(0, 7);
-    return [
-      url ? link(url, sha, { code: true }) : txt(sha, { code: true }),
-      txt(` ${clip(c.subject, 200)} · ${clip(c.author, 60)}`),
-    ];
-  });
-  const blocks = chunkItems(items, perBlock).map((group, i) =>
-    rich(
-      [
-        ...(i === 0
-          ? [para([txt(commitHeading(plan, range), { bold: true })])]
-          : []),
-        list(group),
-      ],
-      `commits-${i}`
-    )
-  );
-  const more = range.count - shown.length;
-  const url = compareUrl(repo, range.baseSha, range.headSha);
-  if (more > 0) {
-    const last = blocks[blocks.length - 1] as { elements: Element[] };
-    last.elements.push(
-      para([
-        txt(`…and ${more} more. `, { italic: true }),
-        ...(url ? [link(url, `All ${range.count} on GitHub`)] : []),
-      ])
-    );
-  }
-  return blocks;
-}
-
-const CHECK_ICONS = { passed: "✅", failed: "❌", timeout: "⏱️" } as const;
+const CHECK_ICONS = { passed: "", failed: "❌ ", timeout: "⚠️ " } as const;
 
 function checksBlock(plan: Plan): Block[] {
   if (plan.checks.length === 0) {
@@ -457,7 +384,7 @@ function checksBlock(plan: Plan): Block[] {
       c.status !== "passed" && c.seconds ? `${Math.round(c.seconds)} s` : "",
     ].filter(Boolean);
     return (
-      `${CHECK_ICONS[c.status]} ${escapeMrkdwn(c.name)}` +
+      `${CHECK_ICONS[c.status]}${escapeMrkdwn(c.name)}` +
       (facts.length > 0 ? ` (${facts.join(", ")})` : "")
     );
   });
@@ -475,12 +402,12 @@ function notesBlock(plan: Plan): Block[] {
   const notes = [
     ...plan.notices
       .filter((n) => !n.code || !FOLDED.has(n.code))
-      .map((n) => `ℹ️ ${escapeMrkdwn(n.text)}`),
+      .map((n) => escapeMrkdwn(n.text)),
     ...(plan.mergePreview
-      ? [`ℹ️ ${escapeMrkdwn(plan.mergePreview.text)}`]
+      ? [escapeMrkdwn(plan.mergePreview.text)]
       : []),
     ...(plan.pipelineTrigger
-      ? [`🔧 ${escapeMrkdwn(plan.pipelineTrigger.text)}`]
+      ? [escapeMrkdwn(plan.pipelineTrigger.text)]
       : []),
   ];
   return notes.length > 0 ? [context(notes)] : [];
@@ -593,13 +520,10 @@ export function planBody(
 ): Block[] {
   const repo = ctx.repoUrl;
   return [
-    header(`📋 ${structuredTitle(plan)}`),
+    header(structuredTitle(plan)),
     ...replacesBlocks(ctx),
     fields(planFields(plan, repo)),
     ...changesBlock(plan, repo, modal),
-    ...(modal
-      ? commitBlocks(plan, repo, 50, 25)
-      : commitBlocks(plan, repo, 5, 5)),
     ...checksBlock(plan),
     ...notesBlock(plan),
     divider,

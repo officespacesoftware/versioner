@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "📋 Revert final 1.0.0 → 1.0.0-RC.0",
+        "text": "Revert final 1.0.0 → 1.0.0-RC.0",
         "emoji": true
       }
     },
@@ -55,7 +55,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Tag: "
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "text": "Tag: "
                 },
                 {
                   "type": "text",
@@ -72,7 +76,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Tag: "
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "text": "Tag: "
                 },
                 {
                   "type": "text",
@@ -93,7 +101,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " GitHub release: ",
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "text": "GitHub release: ",
                   "style": {
                     "bold": true
                   }
@@ -137,12 +149,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "memo"
-                },
-                {
                   "type": "text",
-                  "text": " Commit: "
+                  "text": "Commit: "
                 },
                 {
                   "type": "text",
@@ -158,12 +166,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "arrow_up"
-                },
-                {
                   "type": "text",
-                  "text": " Push: "
+                  "text": "Push: "
                 },
                 {
                   "type": "text",
@@ -194,12 +198,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "twisted_rightwards_arrows"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",
@@ -224,12 +224,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "heavy_multiplication_x"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",

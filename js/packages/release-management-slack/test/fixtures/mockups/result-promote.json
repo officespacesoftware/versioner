@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "✅ Promoted 1.0.0-RC.0 → 1.0.0",
+        "text": "Promoted 1.0.0-RC.0 → 1.0.0",
         "emoji": true
       }
     },
@@ -67,7 +67,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "➡️ *Next:* deploy 1.0.0 to production. Then `@release-manager downmerge release 1.0.0 to main`, and `@release-manager downmerge release 1.0.0 to develop`."
+        "text": "*Next:* deploy 1.0.0 to production. Then `@release-manager downmerge release 1.0.0 to main`, and `@release-manager downmerge release 1.0.0 to develop`."
       },
       "accessory": {
         "type": "button",

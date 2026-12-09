@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "📋 Create release candidate 1.4.0-RC.0",
+        "text": "Create release candidate 1.4.0-RC.0",
         "emoji": true
       }
     },
@@ -50,12 +50,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "herb"
-                },
-                {
                   "type": "text",
-                  "text": " Branch: "
+                  "text": "Branch: "
                 },
                 {
                   "type": "text",
@@ -67,12 +63,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "memo"
-                },
-                {
                   "type": "text",
-                  "text": " Commit: "
+                  "text": "Commit: "
                 },
                 {
                   "type": "text",
@@ -88,12 +80,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "label"
-                },
-                {
                   "type": "text",
-                  "text": " Tag: "
+                  "text": "Tag: "
                 },
                 {
                   "type": "text",
@@ -105,12 +93,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "arrow_up"
-                },
-                {
                   "type": "text",
-                  "text": " Push: "
+                  "text": "Push: "
                 },
                 {
                   "type": "text",
@@ -122,12 +106,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "twisted_rightwards_arrows"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",
@@ -144,138 +124,11 @@
       ]
     },
     {
-      "type": "rich_text",
-      "block_id": "commits-0",
-      "elements": [
-        {
-          "type": "rich_text_section",
-          "elements": [
-            {
-              "type": "text",
-              "text": "Newest of the 12 commits in this release",
-              "style": {
-                "bold": true
-              }
-            }
-          ]
-        },
-        {
-          "type": "rich_text_list",
-          "style": "bullet",
-          "indent": 0,
-          "elements": [
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/777310315211d5ec3658a625069dd45f77a8c1b1",
-                  "text": "7773103",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " Upgrade Apollo Client to 3.8 · Ana Ruiz"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/9ffb7339b5ddebdae82203a6b3868064ebc65f49",
-                  "text": "9ffb733",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " CORE-33679 Faster scenario copy · Li Wei"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/22b30cc1ad7ddf370ecdf7bd2d53009b958a3e50",
-                  "text": "22b30cc",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " CORE-33680 Floor plan legend shows seat icons · Sam Okafor"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/8b7fab8dc826425e0b22a3d218e03c7cdc339a3f",
-                  "text": "8b7fab8",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " CORE-33422 Let MCP clients check in to desk and room bookings · Esteban Trejos"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/d44702d0b25a83d8503fa64eb8990792fb62b8ae",
-                  "text": "d44702d",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " Bump tzinfo-data to 2026e · Ana Ruiz"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "rich_text_section",
-          "elements": [
-            {
-              "type": "text",
-              "text": "…and 7 more. ",
-              "style": {
-                "italic": true
-              }
-            },
-            {
-              "type": "link",
-              "url": "https://github.com/officespacesoftware/release-management-test/compare/c722ff5d65a5293861103452bb710e9e270d2b2e...777310315211d5ec3658a625069dd45f77a8c1b1",
-              "text": "All 12 on GitHub"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "type": "context",
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "Checks on `77731031521`: ❌ bundle-audit (exit 1) · ✅ rubocop"
+          "text": "Checks on `77731031521`: ❌ bundle-audit (exit 1) · rubocop"
         }
       ]
     },

@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "📋 Promote 1.0.0-RC.0 → 1.0.0",
+        "text": "Promote 1.0.0-RC.0 → 1.0.0",
         "emoji": true
       }
     },
@@ -34,7 +34,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "*Would create*\n📝 *Commit* \"To version 1.0.0\" on release/1.0.0 · _files: VERSION_\n🏷️ *Tag* annotated tag 1.0.0 · _message: Release version 1.0.0_\n⬆️ *Push* release/1.0.0 and tag 1.0.0 to origin\n🔀 *Pull request* update <https://github.com/officespacesoftware/release-management-test/pull/67|PR #67> (release/1.0.0 → main)\n📦 *GitHub release* 1.0.0 with auto-generated notes · _targetCommitish: release/1.0.0_\n🔀 *Pull request* update <https://github.com/officespacesoftware/release-management-test/pull/68|PR #68> (release/1.0.0 → develop)"
+        "text": "*Would create*\n*Commit* \"To version 1.0.0\" on release/1.0.0 · _files: VERSION_\n*Tag* annotated tag 1.0.0 · _message: Release version 1.0.0_\n*Push* release/1.0.0 and tag 1.0.0 to origin\n*Pull request* update <https://github.com/officespacesoftware/release-management-test/pull/67|PR #67> (release/1.0.0 → main)\n*GitHub release* 1.0.0 with auto-generated notes · _targetCommitish: release/1.0.0_\n*Pull request* update <https://github.com/officespacesoftware/release-management-test/pull/68|PR #68> (release/1.0.0 → develop)"
       }
     },
     {
@@ -42,7 +42,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "ℹ️ <https://github.com/officespacesoftware/release-management-test/pull/67|PR #67> is already open for release/1.0.0 → main; it will be updated, not created.\nℹ️ <https://github.com/officespacesoftware/release-management-test/pull/68|PR #68> is already open for release/1.0.0 → develop; it will be updated, not created."
+          "text": "<https://github.com/officespacesoftware/release-management-test/pull/67|PR #67> is already open for release/1.0.0 → main; it will be updated, not created.\n<https://github.com/officespacesoftware/release-management-test/pull/68|PR #68> is already open for release/1.0.0 → develop; it will be updated, not created."
         }
       ]
     },

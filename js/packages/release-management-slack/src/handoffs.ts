@@ -130,7 +130,7 @@ export function renderHandoff(
     ];
   }
   return [
-    header(`🧩 Manual downmerge needed: ${h.sourceBranch} → ${h.target}`),
+    header(`⚠️ Manual downmerge needed: ${h.sourceBranch} → ${h.target}`),
     ...handoffBody(h),
     foot,
   ];

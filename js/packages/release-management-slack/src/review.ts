@@ -120,10 +120,10 @@ export const messageView = (
   text: string
 ): Record<string, unknown> => modal(metadata, [context([text])]);
 
-/** Drop the least important blocks first: commits, then check output. */
+/** Drop check output first when the modal runs long. */
 function fitModal(blocks: Block[]): Block[] {
   const out = [...blocks];
-  for (const prefix of ["commits-", "output-"]) {
+  for (const prefix of ["output-"]) {
     for (let i = out.length - 1; i >= 0; i--) {
       if (out.length <= MAX_MODAL_BLOCKS) break;
       if (String(out[i]?.block_id ?? "").startsWith(prefix)) out.splice(i, 1);

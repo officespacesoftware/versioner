@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "✅ Reverted 1.4.0-RC.2 → 1.4.0-RC.1",
+        "text": "Reverted 1.4.0-RC.2 → 1.4.0-RC.1",
         "emoji": true
       }
     },
@@ -33,7 +33,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "➡️ *Next:* push the fix to `release/1.4.0`, then `@release-manager increment the RC release/1.4.0`."
+        "text": "*Next:* push the fix to `release/1.4.0`, then `@release-manager increment the RC release/1.4.0`."
       }
     },
     {

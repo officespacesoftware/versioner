@@ -100,7 +100,7 @@ function title(reply: Applied$): { icon: string; text: string } {
     const route = r?.route;
     const pr = r?.pullRequests[0];
     return {
-      icon: "🔀",
+      icon: "",
       text:
         `Downmerge ${route?.source ?? "?"} → ${route?.target ?? "?"}: ` +
         (pr?.change === "alreadyOpen"
@@ -111,24 +111,24 @@ function title(reply: Applied$): { icon: string; text: string } {
   switch (reply.tool) {
     case "create_release_candidate":
       return {
-        icon: "✅",
+        icon: "",
         text: `${r?.resumed ? "Finished" : "Created"} release candidate ${to}`,
       };
     case "create_hotfix":
-      return { icon: "✅", text: `Created hotfix ${to}` };
+      return { icon: "", text: `Created hotfix ${to}` };
     case "increment_release_candidate":
-      return { icon: "✅", text: `Incremented ${from} → ${to}` };
+      return { icon: "", text: `Incremented ${from} → ${to}` };
     case "release_version":
-      return { icon: "✅", text: `Promoted ${from} → ${to}` };
+      return { icon: "", text: `Promoted ${from} → ${to}` };
     case "revert_version":
       return r?.shape === "abandon"
         ? {
-            icon: "✅",
+            icon: "",
             text: `Abandoned ${r.branch?.name ?? "the branch"} (${from})`,
           }
-        : { icon: "✅", text: `Reverted ${from} → ${to}` };
+        : { icon: "", text: `Reverted ${from} → ${to}` };
     default:
-      return { icon: "✅", text: `${toolTitle(reply.tool)} applied` };
+      return { icon: "", text: `${toolTitle(reply.tool)} applied` };
   }
 }
 
@@ -480,7 +480,7 @@ export function renderApplied(reply: Applied$, ctx: ResultContext): Block[] {
         ? `, ${plural(problems, "step")} need${problems === 1 ? "s" : ""} a hand`
         : "";
   const blocks: Block[] = [
-    header(`${r?.dryRun ? "🧪 Dry run: " : ""}${icon} ${head.text}${suffix}`),
+    header(`${r?.dryRun ? "Dry run: " : ""}${icon ? `${icon} ` : ""}${head.text}${suffix}`),
   ];
   if (r) {
     blocks.push(...problemBlocks(r));
@@ -499,7 +499,7 @@ export function renderApplied(reply: Applied$, ctx: ResultContext): Block[] {
         repo,
         reply.tool === "downmerge"
           ? undefined
-          : `🔀 *${escapeMrkdwn(reply.handoff.sourceBranch)} conflicted with ` +
+          : `*${escapeMrkdwn(reply.handoff.sourceBranch)} conflicted with ` +
               "develop*, so the agent resolved it in a pull request."
       )
     );
@@ -510,13 +510,13 @@ export function renderApplied(reply: Applied$, ctx: ResultContext): Block[] {
     }
     const notes = [
       ...(r.pipeline && r.pipeline.status !== "failed"
-        ? [`🔧 Pipeline: ${escapeMrkdwn(r.pipeline.message)}`]
+        ? [`Pipeline: ${escapeMrkdwn(r.pipeline.message)}`]
         : []),
       ...(r.resumed
-        ? ["ℹ️ This resumed an earlier run that got as far as the push."]
+        ? ["This resumed an earlier run that got as far as the push."]
         : []),
       ...r.warnings.map((w) => `⚠️ ${escapeMrkdwn(w.text)}`),
-      ...r.notices.map((n) => `ℹ️ ${escapeMrkdwn(n.text)}`),
+      ...r.notices.map((n) => escapeMrkdwn(n.text)),
     ];
     if (notes.length > 0) {
       blocks.push(context(notes));
@@ -529,7 +529,7 @@ export function renderApplied(reply: Applied$, ctx: ResultContext): Block[] {
   const next = nextStep(reply);
   if (next) {
     blocks.push({
-      ...mrkdwn(`➡️ *Next:* ${next.text}`),
+      ...mrkdwn(`*Next:* ${next.text}`),
       ...(next.button ? { accessory: next.button } : {}),
     });
   }

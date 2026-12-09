@@ -96,7 +96,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "➡️ *Next:* review PR #74 and its checks; merge once green, or close it to reject the downmerge."
+        "text": "*Next:* review PR #74 and its checks; merge once green, or close it to reject the downmerge."
       }
     },
     {

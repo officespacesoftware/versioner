@@ -5,7 +5,7 @@
       "block_id": "record",
       "text": {
         "type": "mrkdwn",
-        "text": "📋 ~Promote 1.0.0-RC.0 → 1.0.0~"
+        "text": "~Promote 1.0.0-RC.0 → 1.0.0~"
       }
     },
     {

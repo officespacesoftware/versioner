@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "🔀 Downmerge main → develop: PR opened",
+        "text": "Downmerge main → develop: PR opened",
         "emoji": true
       }
     },
@@ -41,7 +41,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "➡️ *Next:* review PR #102 and its checks; merge once green, or close it to reject the downmerge."
+        "text": "*Next:* review PR #102 and its checks; merge once green, or close it to reject the downmerge."
       }
     },
     {

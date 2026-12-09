@@ -146,16 +146,16 @@ export interface PlanContext {
   replaces?: string | undefined;
 }
 
-const KIND_ICONS: Record<string, string> = {
-  Branch: "🌿",
-  Commit: "📝",
-  Tag: "🏷️",
-  Push: "⬆️",
-  "Pull request": "🔀",
-  "GitHub release": "📦",
-};
+const KINDS = [
+  "Branch",
+  "Commit",
+  "Tag",
+  "Push",
+  "Pull request",
+  "GitHub release",
+];
 
-const MUTATION = new RegExp(`^(${Object.keys(KIND_ICONS).join("|")}): (.*)$`);
+const MUTATION = new RegExp(`^(${KINDS.join("|")}): (.*)$`);
 const DETAIL = /^\s+([^:]+): (.*)$/;
 
 function linkPullRequests(text: string, repoUrl: string | undefined): string {
@@ -177,7 +177,7 @@ function changeLines(lines: string[], repoUrl: string | undefined): string[] {
     if (change) {
       const [, kind, summary] = change as unknown as [string, string, string];
       out.push(
-        `${KIND_ICONS[kind]} *${kind}* ` +
+        `*${kind}* ` +
           linkPullRequests(escapeMrkdwn(summary), repoUrl)
       );
       continue;
@@ -203,7 +203,7 @@ const section = (text: string): Block => ({
 export function planTextBlocks(planText: string, ctx: PlanContext): Block[] {
   const plan = parsePlanText(planText);
   const blocks: Block[] = [
-    header(`📋 ${planTitle(plan, ctx.tool)}`),
+    header(planTitle(plan, ctx.tool)),
     ...replacesBlocks(ctx),
     context([
       "⚠️ *Unverified*: shown from the agent's text, not the tool's " +
@@ -256,7 +256,7 @@ export function planTextBlocks(planText: string, ctx: PlanContext): Block[] {
     blocks.push(
       context([
         notes
-          .map((n) => `ℹ️ ${linkPullRequests(escapeMrkdwn(n), ctx.repoUrl)}`)
+          .map((n) => linkPullRequests(escapeMrkdwn(n), ctx.repoUrl))
           .join("\n"),
       ])
     );
@@ -348,7 +348,7 @@ export function collapse(blocks: Block[], state: PlanState): Block[] {
       block_id: "record",
       text: {
         type: "mrkdwn",
-        text: `📋 ~${escapeMrkdwn(title).replace(/~/g, "∼")}~`,
+        text: `~${escapeMrkdwn(title).replace(/~/g, "∼")}~`,
       },
     },
     stateBlock(state),
@@ -412,12 +412,12 @@ export function stateBlock(state: PlanState): Block {
       );
     case "applied":
       return row(
-        `✅ *Applied* · approved by <@${state.approver}>${at(state.at)}` +
+        `*Applied* · approved by <@${state.approver}>${at(state.at)}` +
           " · result below"
       );
     case "cancelled":
       return row(
-        `🚫 *Cancelled* by <@${state.by}>${at(state.at)} · ` +
+        `*Cancelled* by <@${state.by}>${at(state.at)} · ` +
           "nothing was changed"
       );
     case "failed":
