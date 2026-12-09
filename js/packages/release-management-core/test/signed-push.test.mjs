@@ -179,6 +179,27 @@ test("leaves the checkout on the published commit with nothing left to push", as
   );
 });
 
+test("keeps a local commit made while the push ran", async () => {
+  git("checkout", "-q", "-b", "release/1.1.0");
+  commit("VERSION", "1.1.0-RC.0\nabc1234\n", "To version 1.1.0-RC.0");
+  const client = originClient();
+  const createRef = client.rest.git.createRef;
+  client.rest.git.createRef = async (params) => {
+    commit("late.txt", "late\n", "made during the push");
+    return createRef(params);
+  };
+  _setGitHubClientForTesting(repo, client);
+  const late = () => git("rev-parse", "HEAD");
+
+  await assert.rejects(
+    new GitFlowManager(repo, { publishThroughApi: true }).publishBranch(
+      "release/1.1.0"
+    ),
+    /update-ref/
+  );
+  assert.equal(git("log", "-1", "--format=%s", late()), "made during the push");
+});
+
 test("moves an annotated tag to the published commit and pushes it", async () => {
   git("checkout", "-q", "-b", "release/1.1.0");
   commit("VERSION", "1.1.0-RC.0\nabc1234\n", "To version 1.1.0-RC.0");

@@ -19,6 +19,7 @@ export interface RewrittenCommit {
 }
 
 export interface SignedPushResult {
+  localHead: string;
   head: string;
   created: boolean;
   commits: RewrittenCommit[];
@@ -95,7 +96,7 @@ export async function publishCommitsThroughApi(
     });
   }
 
-  return { head: newHead, created: remoteHead === null, commits };
+  return { localHead: head, head: newHead, created: remoteHead === null, commits };
 }
 
 async function remoteBranchHead(

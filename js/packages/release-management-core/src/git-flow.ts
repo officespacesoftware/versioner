@@ -913,12 +913,18 @@ ${stagedFiles}
       client,
       branchName
     );
-    await this.followPublishedCommits(branchName, published.head, published.commits);
+    await this.followPublishedCommits(
+      branchName,
+      published.localHead,
+      published.head,
+      published.commits
+    );
     return { head: published.head, commits: published.commits };
   }
 
   private async followPublishedCommits(
     branchName: string,
+    localHead: string,
     head: string,
     commits: RewrittenCommit[]
   ): Promise<void> {
@@ -935,16 +941,11 @@ ${stagedFiles}
       }
     }
 
-    const { stdout: current } = await this.execGitTolerant(
-      "symbolic-ref --quiet --short HEAD"
+    await this.execGit(
+      `update-ref ${quoteGitArg(`refs/heads/${branchName}`)} ${quoteGitArg(
+        head
+      )} ${quoteGitArg(localHead)}`
     );
-    if (current === branchName) {
-      await this.execGit(`reset --soft ${quoteGitArg(head)}`);
-    } else {
-      await this.execGit(
-        `update-ref ${quoteGitArg(`refs/heads/${branchName}`)} ${quoteGitArg(head)}`
-      );
-    }
     await this.execGit(
       `branch --set-upstream-to=${quoteGitArg(`origin/${branchName}`)} ${quoteGitArg(branchName)}`
     );
