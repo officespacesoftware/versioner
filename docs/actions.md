@@ -191,7 +191,7 @@ A plan (`ChangePlan` in `js/packages/release-management-core/src/change-plan.ts`
 | `targetBranch`, `targetBranchHead` | The branch the plan is anchored to and its head commit: the branch modified, the base a new branch is cut from, or the downmerge target |
 | `currentVersion` → `resultingVersion` | The version transition. Absent for downmerges; `resultingVersion` is absent for an abandon |
 | `mutations` | Ordered. Each has a kind (`branch`, `commit`, `tag`, `push`, `pull-request`, `github-release`), an operation, a one-line summary, optional detail lines, and an optional `ref` naming the object (see below) |
-| `warnings` | Conditions to weigh before approving (W1–W17). A confirmed plan with warnings is applied |
+| `warnings` | Conditions to weigh before approving (W1–W19). A confirmed plan with warnings is applied |
 | `notices` | Facts that shape the plan without risk (N1–N4), rendered as "Notes:" |
 | `checkOutput` | The tail of each failing pre-version check's output |
 | `pipelineTrigger` | T1, when the apply is expected to start the pipeline |
@@ -624,7 +624,9 @@ visible from the start.
 **Mode.** Plan → confirm.
 
 **Plan.** Anchored on `main`. It does not check `main`/`develop` synchronization or missing
-hotfixes. Mutations: branch, commit, tag and push as for a release candidate; pull request
+hotfixes. It warns (W18) about each `release/*` branch promoted to a final version whose head
+is not in `main` yet: a hotfix cut in that window would not contain the release, and
+deploying it would roll the release back. Mutations: branch, commit, tag and push as for a release candidate; pull request
 `open hotfix/X.Y.Z → main` (or update); pull request `open draft hotfix/X.Y.Z → develop`
 (or `update PR #n (…)`), each with a `title:` detail line naming the title the apply uses
 (`RC X.Y.Z-RC.0 to main`, `Hotfix X.Y.Z to develop`). Pre-version checks run
@@ -655,8 +657,8 @@ Nothing is fetched or pulled, as for a release candidate.
 | `hotfix/X.Y.Z` → `main` | `RC X.Y.Z-RC.0 to main` | no | `## Hotfix RC Branch: hotfix/X.Y.Z`, the production warning, "Each RC increment and the final release update this same pull request", version details, next steps (write the fix, increment, release, deploy then merge, downmerge into develop) |
 | `hotfix/X.Y.Z` → `develop` | `Hotfix X.Y.Z to develop` | yes (an already-open one keeps its state) | `## Hotfix X.Y.Z to develop`, "Draft placeholder…", **This is not ready to merge** (it conflicts on `VERSION` by construction), next steps: ship through `main`, run the `hotfix` → `develop` downmerge after the deploy, close this draft once that one is merged |
 
-**Messages.** Refusals G1, G2, G4, G6, G7–G9, G14, P2–P6, P14, D1. Warnings W7–W11, W14.
-Notes N1 (either pair), N2, N5. Pipeline T2–T10. Apply failures A3, A4, A6, A7, A36.
+**Messages.** Refusals G1, G2, G4, G6, G7–G9, G14, P2–P6, P14, D1. Warnings W7–W11, W14,
+W18, W19. Notes N1 (either pair), N2, N5. Pipeline T2–T10. Apply failures A3, A4, A6, A7, A36.
 Reports R1, R7.
 
 **CLI `$GITHUB_OUTPUT`.** `version`, `pull_request_url`, `pull_request_action`,
@@ -676,6 +678,7 @@ failure as R7.
 | `hotfix/X.Y.Z` exists only locally | Replaced by the apply; W14 names any commits it holds that `origin/main` does not |
 | Tag `X.Y.Z-RC.0` on origin | P2 refusal |
 | Check or configuration problems | W7–W11 warnings |
+| A `release/*` branch at a final version is not in `main` | W18 warning; downmerge it first, or approve to hotfix `main` as it stands |
 | `hotfix/X.Y.Z` → `main` already open | N1; updated |
 | `hotfix/X.Y.Z` → `develop` already open | N1; updated, keeps its draft state |
 | `hotfix/X.Y.Z` → `develop` not open | N2; opened as a draft |

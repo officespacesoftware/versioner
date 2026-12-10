@@ -64,6 +64,8 @@ const samples = [
   ["W13", "1.4.0-RC.0 is the first version on release/1.4.0, so there is no earlier version to return to. The branch is abandoned rather than rewound."],
   ["W14", "Local release/1.4.0 has 1 commit(s) that origin/release/1.4.0 does not: abc To version 1.4.0-RC.2. Origin is the source of truth."],
   ["W17", '1 commit(s) on release/1.4.0 came after "To version 1.4.0" and stay: abc1234 Fix the thing. The revert undoes only the version bump.'],
+  ["W18", "release/1.4.0 was promoted to 1.4.0 but has not been downmerged into main, so a hotfix cut from main now would not contain 1.4.0."],
+  ["W19", "Could not check for promoted releases missing from main: boom"],
   ["W14", "Local release/1.4.0 exists but origin has no release/1.4.0, and it has 1 commit(s) that origin/develop does not: abc x. The apply recreates it."],
   ["W15", "Merging hotfix/1.3.1 into main conflicts in 1 file(s): a. The apply still opens or updates the hotfix/1.3.1 → main pull request."],
   ["N1", "PR #41 is already open for release/1.4.0 → develop; it will be updated, not created."],

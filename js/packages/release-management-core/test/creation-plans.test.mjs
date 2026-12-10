@@ -371,3 +371,68 @@ test("cutting a release warns about a shipped hotfix develop never received", as
     String(plan.warnings)
   );
 });
+
+const RELEASE_HEAD = "r".repeat(40);
+
+function promotedReleaseAgent(releaseVersion, { inMain = false } = {}) {
+  return makeAgent(
+    { [MAIN_HEAD]: "4.124.0", [RELEASE_HEAD]: releaseVersion },
+    {
+      getBranchHead: async (branch) =>
+        branch === "release/4.125.0" ? RELEASE_HEAD : MAIN_HEAD,
+      findBranchesOfType: async (type) =>
+        type === "release"
+          ? [{ name: "remotes/origin/release/4.125.0", type: "release" }]
+          : [],
+      checkIsAncestor: async (head, base) =>
+        head === RELEASE_HEAD && base === MAIN_HEAD ? inMain : true,
+    }
+  );
+}
+
+test("a hotfix warns while a promoted release has not reached main", async () => {
+  const plan = await promotedReleaseAgent("4.125.0").planCreateHotfix();
+
+  assert.deepEqual(plan.warnings, [
+    "release/4.125.0 was promoted to 4.125.0 but has not been downmerged into " +
+      "main, so a hotfix cut from main now would not contain 4.125.0, and " +
+      "deploying it would roll 4.125.0 back out of production. Run the " +
+      "release → main downmerge for 4.125.0 and cut the hotfix once it " +
+      "merges; approve only to hotfix main as it stands.",
+  ]);
+  assert.equal(plan.resultingVersion, "4.124.1-RC.0");
+});
+
+test("a release still at a candidate does not hold up a hotfix", async () => {
+  const plan = await promotedReleaseAgent("4.125.0-RC.3").planCreateHotfix();
+
+  assert.deepEqual(plan.warnings, []);
+});
+
+test("a promoted release already in main does not hold up a hotfix", async () => {
+  const plan = await promotedReleaseAgent("4.125.0", {
+    inMain: true,
+  }).planCreateHotfix();
+
+  assert.deepEqual(plan.warnings, []);
+});
+
+test("a failed promoted-release check is a warning, not a refusal", async () => {
+  const agent = makeAgent(
+    { [MAIN_HEAD]: "4.124.0" },
+    {
+      findBranchesOfType: async (type) => {
+        if (type === "release") {
+          throw new Error("boom");
+        }
+        return [];
+      },
+    }
+  );
+
+  const plan = await agent.planCreateHotfix();
+
+  assert.deepEqual(plan.warnings, [
+    "Could not check for promoted releases missing from main: boom",
+  ]);
+});
