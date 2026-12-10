@@ -129,6 +129,8 @@ const PATTERNS: readonly Pattern[] = [
   ["W12", /^\S+ is a FINAL version, not a release candidate\.$/],
   ["W13", /is the first version on \S+, so there is no earlier version to return to\./],
   ["W17", /^\d+ commit\(s\) on \S+ came after "To version [^"]+" and stay: /],
+  ["W18", /^\S+ was promoted to \S+ but has not been downmerged into main, /],
+  ["W19", /^Could not check for promoted releases missing from main: /],
   ["W14", /^Local \S+ (has|exists but origin has no \S+, and it has) \d+ commit\(s\) that origin\/\S+ does not: /],
 
   ["N1", /^PR #\d+ is already open for \S+ → \S+; it will be updated, not created\.$/],
