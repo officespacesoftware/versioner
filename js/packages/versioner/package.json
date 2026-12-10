@@ -1,0 +1,52 @@
+{
+  "name": "@officespacesoftware/versioner",
+  "version": "0.5.0-RC.1",
+  "description": "Version-numbering tasks that create the appropriate Git objects",
+  "main": "lib/index.js",
+  "type": "module",
+  "bin": {
+    "versioner": "bin/versioner"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev:test": "node --test --watch test/*.test.js",
+    "prepublishOnly": "npm test",
+    "build": "echo 'No build step required - pure JS'",
+    "prepack": "echo 'Preparing package for publishing...'"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "lib/**/*.js",
+    "bin/versioner",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "version",
+    "versioning",
+    "git",
+    "semantic-version",
+    "release",
+    "semver",
+    "cli",
+    "release-candidate",
+    "git-tags"
+  ],
+  "author": "Esteban Trejos",
+  "license": "MIT",
+  "homepage": "https://github.com/officespacesoftware/versioner/tree/master/js/packages/versioner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/officespacesoftware/versioner.git",
+    "directory": "js/packages/versioner"
+  },
+  "bugs": {
+    "url": "https://github.com/officespacesoftware/versioner/issues"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  }
+}

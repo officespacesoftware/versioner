@@ -1,0 +1,49 @@
+{
+  "name": "@officespacesoftware/release-management-core",
+  "version": "0.5.0-RC.2",
+  "description": "Shared business logic for the release-management CLI and MCP: git flow primitives, workflow orchestration, output formatting.",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf lib/",
+    "pretest": "tsc",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "author": "Esteban Trejos",
+  "license": "MIT",
+  "homepage": "https://github.com/officespacesoftware/versioner/tree/master/js/packages/release-management-core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/officespacesoftware/versioner.git",
+    "directory": "js/packages/release-management-core"
+  },
+  "bugs": {
+    "url": "https://github.com/officespacesoftware/versioner/issues"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "dependencies": {
+    "@octokit/graphql": "^8.1.1",
+    "@octokit/rest": "^21.0.2",
+    "@officespacesoftware/versioner": "workspace:^",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9"
+  }
+}
