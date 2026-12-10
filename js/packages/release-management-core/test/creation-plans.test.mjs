@@ -436,3 +436,30 @@ test("a failed promoted-release check is a warning, not a refusal", async () => 
     "Could not check for promoted releases missing from main: boom",
   ]);
 });
+
+test("a resumed hotfix still warns about a promoted release missing from main", async () => {
+  const agent = makeAgent(
+    {
+      [MAIN_HEAD]: "4.124.0",
+      [RELEASE_HEAD]: "4.125.0",
+      "hotfix/4.124.1": "4.124.1-RC.0",
+    },
+    {
+      getBranchHead: async (branch) =>
+        branch === "release/4.125.0" ? RELEASE_HEAD : MAIN_HEAD,
+      findBranchesOfType: async (type) =>
+        type === "release"
+          ? [{ name: "remotes/origin/release/4.125.0", type: "release" }]
+          : [],
+      tagExistsRemotely: async () => true,
+      checkIsAncestor: async (head, base) =>
+        !(head === RELEASE_HEAD && base === MAIN_HEAD),
+    }
+  );
+
+  const plan = await agent.planCreateHotfix();
+
+  assert.match(plan.notices[0], /so an earlier run got as far as the push/);
+  assert.equal(plan.warnings.length, 1);
+  assert.match(plan.warnings[0], /^release\/4\.125\.0 was promoted to 4\.125\.0/);
+});

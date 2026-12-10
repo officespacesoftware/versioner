@@ -624,7 +624,7 @@ visible from the start.
 **Mode.** Plan → confirm.
 
 **Plan.** Anchored on `main`. It does not check `main`/`develop` synchronization or missing
-hotfixes. It warns (W18) about each `release/*` branch promoted to a final version whose head
+hotfixes. It warns (W18), on a resume too, about each `release/*` branch promoted to a final version whose head
 is not in `main` yet: a hotfix cut in that window would not contain the release, and
 deploying it would roll the release back. Mutations: branch, commit, tag and push as for a release candidate; pull request
 `open hotfix/X.Y.Z → main` (or update); pull request `open draft hotfix/X.Y.Z → develop`
