@@ -52,7 +52,7 @@
     "access": "restricted"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.18.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@officespacesoftware/release-management-core": "workspace:^"
   }
 }
