@@ -1,12 +1,5 @@
 name: Publish Ruby gem
 
-# Triggered by the gem's version tags, e.g. `1.2.0` or `1.3.0-RC.0`. Pushing the
-# tag publishes the versioner gem to GitHub Packages, where consumers install it
-# from `https://rubygems.pkg.github.com/officespacesoftware`.
-#
-# Stable versions may only be published from a commit reachable from `master`.
-# Prereleases publish from any branch.
-
 on:
   push:
     tags:
