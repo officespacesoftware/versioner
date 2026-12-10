@@ -52,10 +52,10 @@ test("a plan from text renders bold warnings and notes, reviewed in a modal", ()
   });
 
   assert.equal(blocks[0].type, "header");
-  assert.equal(blocks[0].text.text, "📋 Promote 1.0.0-RC.0 → 1.0.0");
+  assert.equal(blocks[0].text.text, "Promote 1.0.0-RC.0 → 1.0.0");
   const warnings = blocks.find((b) => b.text?.text?.startsWith("⚠️"));
   assert.match(warnings.text.text, /• \*Pre-version check "simulated-audit" failed/);
-  assert.match(textOf(blocks), /ℹ️ PR #67 is already open/);
+  assert.match(textOf(blocks), /PR #67 is already open/);
 
   const actions = blocks.find((b) => b.type === "actions");
   const [review, cancel] = actions.elements;
@@ -78,10 +78,10 @@ test("each change is its own line, with its details and linked pull requests", (
   assert.equal(lines.length, 6);
   assert.equal(
     lines[0],
-    '📝 *Commit* "To version 1.0.0" on release/1.0.0 · _files: VERSION_'
+    '*Commit* "To version 1.0.0" on release/1.0.0 · _files: VERSION_'
   );
-  assert.match(lines[3], /^🔀 \*Pull request\* update <https:\/\/github\.com\/o\/r\/pull\/67\|PR #67>/);
-  assert.match(textOf(blocks), /ℹ️ <https:\/\/github\.com\/o\/r\/pull\/67\|PR #67> is already open/);
+  assert.match(lines[3], /^\*Pull request\* update <https:\/\/github\.com\/o\/r\/pull\/67\|PR #67>/);
+  assert.match(textOf(blocks), /<https:\/\/github\.com\/o\/r\/pull\/67\|PR #67> is already open/);
 });
 
 test("a URL in a detail is an explicit link, so the closing italics stay out of it", () => {
@@ -105,7 +105,7 @@ test("a URL in a detail is an explicit link, so the closing italics stay out of 
 test("check output comes last, after the notes", () => {
   const blocks = renderPlan(promotePlan, context, { kind: "awaiting", buttonValue: "{}", tier: "risky" });
 
-  const notes = blocks.findIndex((b) => b.type === "context" && /ℹ️/.test(textOf(b)));
+  const notes = blocks.findIndex((b) => b.type === "context" && /already open/.test(textOf(b)));
   const output = blocks.findIndex((b) => b.text?.text?.startsWith("*Output of"));
   assert.ok(notes !== -1 && output > notes);
   assert.equal(blocks[output + 1].type, "divider");

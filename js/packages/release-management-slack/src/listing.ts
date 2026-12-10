@@ -228,7 +228,7 @@ export function renderVersions(
       return [
         rich([
           para([
-            txt("🤷 I didn't understand "),
+            txt("I didn't understand "),
             txt(clip(ctx.request, 300), { italic: true }),
             txt(". Mention me with one of these:"),
           ]),
@@ -242,7 +242,7 @@ export function renderVersions(
       ];
     case "help":
       return [
-        header("🧭 Release manager: what I can do"),
+        header("Release manager: what I can do"),
         mrkdwn("*In flight*"),
         ...inFlight(entries, repo),
         ...mergedLine(entries, repo),
@@ -264,8 +264,8 @@ export function renderVersions(
       return [
         header(
           open.length === 0
-            ? "🔎 In flight: nothing"
-            : `🔎 In flight: ${open.length} branch${open.length === 1 ? "" : "es"}`
+            ? "In flight: nothing"
+            : `In flight: ${open.length} branch${open.length === 1 ? "" : "es"}`
         ),
         ...inFlight(entries, repo),
         ...mergedLine(entries, repo),
@@ -295,7 +295,7 @@ export function renderChoose(
   const verb = CHOOSE_VERBS[reply.tool] ?? "use";
   const first = reply.options[0];
   return [
-    mrkdwn(`❓ *Which branch should I ${verb}?*`),
+    mrkdwn(`*Which branch should I ${verb}?*`),
     ...(reply.reason ? [rich([quote([txt(clip(reply.reason, 2000))])])] : []),
     actions(
       reply.options.map((o) =>

@@ -44,7 +44,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "➡️ Open the <https://cursor.com/agents/bc-7f3a|agent> to see how far it got, or `@release-manager list`. A new request plans from origin as it is now."
+          "text": "Open the <https://cursor.com/agents/bc-7f3a|agent> to see how far it got, or `@release-manager list`. A new request plans from origin as it is now."
         }
       ]
     },

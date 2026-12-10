@@ -228,7 +228,7 @@ const notAccepted = (error: unknown): boolean =>
 function recordOf(button: ButtonValue): Block[] {
   return [
     mrkdwn(
-      `📋 ${escapeMrkdwn(toolTitle(button.t))} · plan ${mcode(button.d)}`,
+      `${escapeMrkdwn(toolTitle(button.t))} · plan ${mcode(button.d)}`,
       "record"
     ),
     { type: "context", block_id: STATE_BLOCK, elements: [] },

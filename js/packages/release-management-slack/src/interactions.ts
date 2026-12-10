@@ -88,12 +88,12 @@ async function tell(
   deps: Deps,
   payload: Record<string, unknown>,
   text: string,
-  icon = "🔒"
+  icon = ""
 ): Promise<void> {
   const responseUrl = payload.response_url;
   if (typeof responseUrl === "string") {
     await deps.slack.respondEphemeral(responseUrl, text, [
-      mrkdwn(`${icon} ${text}`),
+      mrkdwn(icon ? `${icon} ${text}` : text),
     ]);
   }
 }
@@ -195,7 +195,7 @@ export async function handleInteraction(
   if (actionId === "cancel") {
     const noop: Task = { kind: "noop" };
     if (!(await deps.queue.enqueue(noop, { name: applyName(button) }))) {
-      await tell(deps, payload, ALREADY, "ℹ️");
+      await tell(deps, payload, ALREADY);
       return ok;
     }
     await deps.slack.update(
@@ -221,7 +221,7 @@ export async function handleInteraction(
     approvedAt,
   };
   if (!(await deps.queue.enqueue(task, { name: applyName(button) }))) {
-    await tell(deps, payload, ALREADY, "ℹ️");
+    await tell(deps, payload, ALREADY);
     return ok;
   }
   await deps.slack.update(
@@ -276,12 +276,12 @@ async function handleSubmission(
   });
   if (!deps.config.approvers.includes(user)) {
     return answer(
-      `🔒 Only release approvers can approve: ${approverList(deps)}.`
+      `Only release approvers can approve: ${approverList(deps)}.`
     );
   }
   if (typeof meta.x !== "number" || nowOf(deps) > meta.x) {
     return answer(
-      `⌛ This review was open for over ${REVIEW_MINUTES} minutes. Close ` +
+      `This review was open for over ${REVIEW_MINUTES} minutes. Close ` +
         "it and open it again from the message, which shows the plan's " +
         "current state."
     );
@@ -296,7 +296,7 @@ async function handleSubmission(
     approvedAt: nowOf(deps),
   };
   if (!(await deps.queue.enqueue(task, { name: applyName(button) }))) {
-    return answer(`ℹ️ ${ALREADY}`);
+    return answer(ALREADY);
   }
   return { status: 200, body: { response_action: "clear" } };
 }

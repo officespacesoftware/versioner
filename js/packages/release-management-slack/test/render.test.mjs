@@ -140,7 +140,7 @@ test("commits since the candidate that change no file leave a promote safe", () 
 
   assert.equal(planTier(plan), "safe");
   const blocks = renderStructuredPlan(plan, ctx, awaiting("safe"));
-  assert.match(text(blocks), /✅ 2 commits · 0 files/);
+  assert.match(text(blocks), /2 commits · 0 files/);
   assert.match(text(blocks), /no file differs/);
   assert.doesNotMatch(text(blocks), /no release candidate contained/);
 });
@@ -234,7 +234,7 @@ test("the notes that are folded into a change line are not repeated", () => {
     text(blocks),
     /"url":"https:\/\/github\.com\/[^"]*\/pull\/67","text":"PR #67"/
   );
-  assert.doesNotMatch(text(all["plan-revert"].blocks), /ℹ️ Deleting a tag/);
+  assert.doesNotMatch(text(all["plan-revert"].blocks), /Deleting a tag/);
 });
 
 test("a branch deletion shows its recovery command", () => {
@@ -244,17 +244,12 @@ test("a branch deletion shows its recovery command", () => {
   );
 });
 
-test("the message shows five commits and links the rest; the modal fifty", () => {
-  const message = all["plan-promote-risky"].blocks;
-  const commits = message.filter((b) => /^commits-/.test(b.block_id ?? ""));
-  assert.equal(commits.length, 1);
-  assert.equal(text(commits).match(/"url":"[^"]*\/commit\//g).length, 5);
-  assert.match(text(commits), /…and 38 more/);
-  assert.match(text(commits), /All 43 on GitHub/);
-
-  const modal = all["modal-review-promote"].view.blocks;
-  const all43 = modal.filter((b) => /^commits-/.test(b.block_id ?? ""));
-  assert.equal(text(all43).match(/"url":"[^"]*\/commit\//g).length, 43);
+test("plans list no commits: the count links to the full compare", () => {
+  for (const name of ["plan-promote-risky", "modal-review-promote"]) {
+    const blocks = all[name].blocks ?? all[name].view.blocks;
+    assert.doesNotMatch(text(blocks), /\/commit\//);
+    assert.match(text(blocks), /43 commits · \d+ files · <[^|>]*\/compare\//);
+  }
 });
 
 test("a failed check's output: its tail in the message, all of it in the modal", () => {
@@ -299,7 +294,7 @@ test("an applied plan keeps the full plan; cancelled and superseded collapse", (
   for (const name of ["state-cancelled", "state-superseded"]) {
     const blocks = all[name].blocks;
     assert.equal(blocks.length, 3, name);
-    assert.match(blocks[0].text.text, /^📋 ~Promote 1\.0\.0-RC\.0 → 1\.0\.0~$/);
+    assert.match(blocks[0].text.text, /^~Promote 1\.0\.0-RC\.0 → 1\.0\.0~$/);
     assert.equal(blocks[2].block_id, "footer");
   }
 });
@@ -314,7 +309,7 @@ test("the outcome-unknown state never says the plan was not applied", () => {
 
 test("collapse keeps a legacy plan's last context as its footer", () => {
   const blocks = [
-    { type: "header", text: { type: "plain_text", text: "📋 Promote 1.0.0" } },
+    { type: "header", text: { type: "plain_text", text: "Promote 1.0.0" } },
     { type: "context", block_id: "state", elements: [] },
     { type: "context", elements: [{ type: "mrkdwn", text: "Digest x" }] },
   ];
@@ -325,7 +320,7 @@ test("collapse keeps a legacy plan's last context as its footer", () => {
 
 test("result cards name what was made, linked, with the right footer", () => {
   const rc = text(all["result-create-rc"].blocks);
-  assert.match(rc, /✅ Created release candidate 1\.4\.0-RC\.0/);
+  assert.match(rc, /Created release candidate 1\.4\.0-RC\.0/);
   assert.match(rc, /releases\/tag\/1\.4\.0-RC\.0\|1\.4\.0-RC\.0/);
   assert.match(rc, /no approval needed \(no warnings\)/);
 

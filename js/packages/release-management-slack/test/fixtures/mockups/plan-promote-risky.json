@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "📋 Promote 1.0.0-RC.0 → 1.0.0",
+        "text": "Promote 1.0.0-RC.0 → 1.0.0",
         "emoji": true
       }
     },
@@ -21,7 +21,7 @@
         },
         {
           "type": "mrkdwn",
-          "text": "*Since 1.0.0-RC.0*\n✅ Only `VERSION` changes. The tested build is the one that ships."
+          "text": "*Since 1.0.0-RC.0*\nOnly `VERSION` changes. The tested build is the one that ships."
         },
         {
           "type": "mrkdwn",
@@ -54,12 +54,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "memo"
-                },
-                {
                   "type": "text",
-                  "text": " Commit: "
+                  "text": "Commit: "
                 },
                 {
                   "type": "text",
@@ -75,12 +71,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "label"
-                },
-                {
                   "type": "text",
-                  "text": " Tag: "
+                  "text": "Tag: "
                 },
                 {
                   "type": "text",
@@ -92,12 +84,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "arrow_up"
-                },
-                {
                   "type": "text",
-                  "text": " Push: "
+                  "text": "Push: "
                 },
                 {
                   "type": "text",
@@ -109,12 +97,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "package"
-                },
-                {
                   "type": "text",
-                  "text": " GitHub release: "
+                  "text": "GitHub release: "
                 },
                 {
                   "type": "text",
@@ -145,12 +129,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "red_circle"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",
@@ -182,12 +162,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "twisted_rightwards_arrows"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",
@@ -213,138 +189,11 @@
       ]
     },
     {
-      "type": "rich_text",
-      "block_id": "commits-0",
-      "elements": [
-        {
-          "type": "rich_text_section",
-          "elements": [
-            {
-              "type": "text",
-              "text": "What reaches main when the pull request into main merges (43)",
-              "style": {
-                "bold": true
-              }
-            }
-          ]
-        },
-        {
-          "type": "rich_text_list",
-          "style": "bullet",
-          "indent": 0,
-          "elements": [
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/6a6227f01aa8d7b4cbe726f5321e0084f6298bd3",
-                  "text": "6a6227f",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " To version 1.0.0-RC.0 · Li Wei"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/6f8c96724c60eb62adabaca5ec3bd57414bd7bab",
-                  "text": "6f8c967",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " CORE-33680 Floor plan legend shows seat icons · Li Wei"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/06a451604afdeaa650ebce68b90a8970f872e169",
-                  "text": "06a4516",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " CORE-33422 Let MCP clients check in to desk and room bookings · Sam Okafor"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/5323b71707b6ec9bb7dd438bed4ad4e6e96053be",
-                  "text": "5323b71",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " Bump tzinfo-data to 2026e · Esteban Trejos"
-                }
-              ]
-            },
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/f83d7c4d62da98f8a1b5cba21a84f5422a6079b8",
-                  "text": "f83d7c4",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " Guard nil employee on pending move · Ana Ruiz"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "rich_text_section",
-          "elements": [
-            {
-              "type": "text",
-              "text": "…and 38 more. ",
-              "style": {
-                "italic": true
-              }
-            },
-            {
-              "type": "link",
-              "url": "https://github.com/officespacesoftware/release-management-test/compare/be3f85de71d8ac595927fe09f84d779a81b59be0...6a6227f01aa8d7b4cbe726f5321e0084f6298bd3",
-              "text": "All 43 on GitHub"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "type": "context",
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "Checks on `6a6227f01aa`: ❌ bundle-audit (exit 1) · ✅ rubocop"
+          "text": "Checks on `6a6227f01aa`: ❌ bundle-audit (exit 1) · rubocop"
         }
       ]
     },

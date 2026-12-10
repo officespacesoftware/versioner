@@ -22,7 +22,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "📋 Abandon release/1.5.0 (deletes the branch)",
+        "text": "Abandon release/1.5.0 (deletes the branch)",
         "emoji": true
       }
     },
@@ -73,7 +73,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Tag: "
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "text": "Tag: "
                 },
                 {
                   "type": "text",
@@ -90,7 +94,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Tag: "
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "text": "Tag: "
                 },
                 {
                   "type": "text",
@@ -111,7 +119,11 @@
                 },
                 {
                   "type": "text",
-                  "text": " Branch: ",
+                  "text": " "
+                },
+                {
+                  "type": "text",
+                  "text": "Branch: ",
                   "style": {
                     "bold": true
                   }
@@ -171,12 +183,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "heavy_multiplication_x"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",
@@ -190,48 +198,6 @@
                 {
                   "type": "text",
                   "text": ", with a comment explaining why"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "rich_text",
-      "block_id": "commits-0",
-      "elements": [
-        {
-          "type": "rich_text_section",
-          "elements": [
-            {
-              "type": "text",
-              "text": "Commits on release/1.5.0 not in develop (1)",
-              "style": {
-                "bold": true
-              }
-            }
-          ]
-        },
-        {
-          "type": "rich_text_list",
-          "style": "bullet",
-          "indent": 0,
-          "elements": [
-            {
-              "type": "rich_text_section",
-              "elements": [
-                {
-                  "type": "link",
-                  "url": "https://github.com/officespacesoftware/release-management-test/commit/60715fdbd10f32534a2ae60e2a8ab8bbb66dd700",
-                  "text": "60715fd",
-                  "style": {
-                    "code": true
-                  }
-                },
-                {
-                  "type": "text",
-                  "text": " To version 1.5.0-RC.0 · Esteban Trejos"
                 }
               ]
             }

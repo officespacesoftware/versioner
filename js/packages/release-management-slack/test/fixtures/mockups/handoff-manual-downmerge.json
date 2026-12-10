@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "🧩 Manual downmerge needed: hotfix/1.4.1 → develop",
+        "text": "⚠️ Manual downmerge needed: hotfix/1.4.1 → develop",
         "emoji": true
       }
     },

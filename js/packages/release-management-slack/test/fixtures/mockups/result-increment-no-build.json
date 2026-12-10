@@ -74,7 +74,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "➡️ *Next:* test 1.4.0-RC.2. When it passes, `@release-manager promote release/1.4.0`."
+        "text": "*Next:* test 1.4.0-RC.2. When it passes, `@release-manager promote release/1.4.0`."
       },
       "accessory": {
         "type": "button",

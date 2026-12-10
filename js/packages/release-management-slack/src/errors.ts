@@ -123,7 +123,7 @@ export function renderFailed(
     ]),
     rich([pre(clip(reply.text || "The tool failed.", 2900))]),
     context([
-      `➡️ Open the <${ctx.agentLink}|agent> to see how far it got, or ` +
+      `Open the <${ctx.agentLink}|agent> to see how far it got, or ` +
         "`@release-manager list`. A new request plans from origin as it " +
         "is now.",
     ]),

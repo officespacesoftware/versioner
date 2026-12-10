@@ -4,7 +4,7 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "📋 Create hotfix 1.3.1-RC.0",
+        "text": "Create hotfix 1.3.1-RC.0",
         "emoji": true
       }
     },
@@ -50,12 +50,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "herb"
-                },
-                {
                   "type": "text",
-                  "text": " Branch: "
+                  "text": "Branch: "
                 },
                 {
                   "type": "text",
@@ -67,12 +63,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "memo"
-                },
-                {
                   "type": "text",
-                  "text": " Commit: "
+                  "text": "Commit: "
                 },
                 {
                   "type": "text",
@@ -88,12 +80,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "label"
-                },
-                {
                   "type": "text",
-                  "text": " Tag: "
+                  "text": "Tag: "
                 },
                 {
                   "type": "text",
@@ -105,12 +93,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "arrow_up"
-                },
-                {
                   "type": "text",
-                  "text": " Push: "
+                  "text": "Push: "
                 },
                 {
                   "type": "text",
@@ -122,12 +106,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "red_circle"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",
@@ -150,12 +130,8 @@
               "type": "rich_text_section",
               "elements": [
                 {
-                  "type": "emoji",
-                  "name": "twisted_rightwards_arrows"
-                },
-                {
                   "type": "text",
-                  "text": " Pull request: "
+                  "text": "Pull request: "
                 },
                 {
                   "type": "text",
@@ -176,7 +152,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "Checks on `3ae554e0ad5`: ✅ bundle-audit · ✅ rubocop"
+          "text": "Checks on `3ae554e0ad5`: bundle-audit · rubocop"
         }
       ]
     },
@@ -185,7 +161,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "ℹ️ The hotfix/1.3.1 → develop pull request opens as a draft holding only a version bump, and conflicts on VERSION until the fix lands and it is reconciled. It is a reminder, not a merge that is ready to take."
+          "text": "The hotfix/1.3.1 → develop pull request opens as a draft holding only a version bump, and conflicts on VERSION until the fix lands and it is reconciled. It is a reminder, not a merge that is ready to take."
         }
       ]
     },
@@ -198,7 +174,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "✅ *Applied* · approved by <@U0APR> at <!date^1762351500^{date_short_pretty} {time}|2025-11-05 14:05 UTC> · result below"
+          "text": "*Applied* · approved by <@U0APR> at <!date^1762351500^{date_short_pretty} {time}|2025-11-05 14:05 UTC> · result below"
         }
       ]
     },
